@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Booking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>HealthCare+</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/doctors">Doctors</a>
+            <a href="/patients">Patients</a>
+        </div>
+    </nav>
+
+    <section class="features">
+
+        <h1>Appointment Booking</h1>
+        <p>Book your doctor appointment online</p>
+
+        <form method="POST" class="doctor-form">
+
+            <input type="text" name="patient_name" placeholder="Patient Name" required>
+
+            <label>Select Doctor</label>
+            <select name="doctor_name" required>
+                <option value="">Choose Doctor</option>
+                {% for doctor in doctors %}
+                <option value="{{ doctor.name }}">
+                    {{ doctor.name }} - {{ doctor.specialization }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Appointment Date</label>
+            <input type="date" name="date" required>
+
+            <label>Appointment Time</label>
+            <input type="time" name="time" required>
+
+            <textarea name="reason" placeholder="Reason for Appointment" rows="4" required></textarea>
+
+            <button type="submit" class="btn">
+                Book Appointment
+            </button>
+
+        </form>
+
+        <h2>Booked Appointments</h2>
+
+        {% for appointment in appointments %}
+        <div class="feature-card">
+            <h3>{{ appointment.patient_name }}</h3>
+            <p>Doctor: {{ appointment.doctor_name }}</p>
+            <p>Date: {{ appointment.date }}</p>
+            <p>Time: {{ appointment.time }}</p>
+            <p>Reason: {{ appointment.reason }}</p>
+        </div>
+        {% else %}
+        <p>No appointments booked yet.</p>
+        {% endfor %}
+
+    </section>
+
+</body>
+
+</html>

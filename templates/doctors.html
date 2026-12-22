@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>HealthCare+</h2>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <section class="features">
+        <h1>Doctor Management</h1>
+        <p>Add and view doctors</p>
+
+        <form method="POST" class="doctor-form">
+            <input type="text" name="name" placeholder="Doctor Name" required>
+
+            <input type="text" name="specialization" placeholder="Specialization" required>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="text" name="phone" placeholder="Phone Number" required>
+
+            <input type="text" name="availability" placeholder="Availability (e.g. Mon-Fri)" required>
+
+            <button type="submit" class="btn">Add Doctor</button>
+        </form>
+
+        <h2>Available Doctors</h2>
+
+        {% for doctor in doctors %}
+        <div class="feature-card">
+            <h3>{{ doctor.name }}</h3>
+            <p>Specialization: {{ doctor.specialization }}</p>
+            <p>Email: {{ doctor.email }}</p>
+            <p>Phone: {{ doctor.phone }}</p>
+            <p>Availability: {{ doctor.availability }}</p>
+        </div>
+        {% else %}
+        <p>No doctors added yet.</p>
+        {% endfor %}
+
+    </section>
+
+</body>
+
+</html>

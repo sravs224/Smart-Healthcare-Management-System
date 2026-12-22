@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>HealthCare+</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="features">
+        <h1>Patient Dashboard</h1>
+        <p>Welcome to Smart Healthcare Management System</p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>Doctors</h3>
+                <p>View and manage available doctors.</p>
+                <a href="/doctors">Open Doctors</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Patients</h3>
+                <p>Register and manage patient details.</p>
+                <a href="/patients">Open Patients</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Appointments</h3>
+                <p>Book and manage appointments.</p>
+                <a href="/appointments">Open Appointments</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Medicine Reminders</h3>
+                <p>Manage medicine schedules.</p>
+                <a href="/reminders">Open Reminders</a>
+            </div>
+            <div class="feature-card">
+                <h3>Medical Records</h3>
+                <p>View and manage patient medical records.</p>
+                <a href="/records">Open Medical Records</a>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+
+</html>

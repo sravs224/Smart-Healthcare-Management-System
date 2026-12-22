@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>HealthCare+</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/doctors">Doctors</a>
+            <a href="/patients">Patients</a>
+        </div>
+    </nav>
+
+    <section class="features">
+
+        <h1>Patient Management</h1>
+        <p>Register and manage patient details</p>
+
+        <form method="POST" class="doctor-form">
+
+            <input type="text" name="name" placeholder="Patient Name" required>
+
+            <input type="number" name="age" placeholder="Patient Age" min="1" required>
+
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+
+            <button type="submit" class="btn">
+                Add Patient
+            </button>
+
+        </form>
+
+        <h2>Registered Patients</h2>
+
+        {% for patient in patients %}
+
+        <div class="feature-card">
+            <h3>{{ patient.name }}</h3>
+            <p>Age: {{ patient.age }}</p>
+            <p>Gender: {{ patient.gender }}</p>
+            <p>Email: {{ patient.email }}</p>
+            <p>Phone: {{ patient.phone }}</p>
+        </div>
+
+        {% else %}
+
+        <p>No patients registered yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Reminders</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>HealthCare+</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/doctors">Doctors</a>
+            <a href="/patients">Patients</a>
+            <a href="/appointments">Appointments</a>
+        </div>
+    </nav>
+
+    <section class="features">
+
+        <h1>Medicine Reminders</h1>
+        <p>Manage your daily medicine schedule</p>
+
+        <form method="POST" class="doctor-form">
+
+            <input type="text" name="patient_name" placeholder="Patient Name" required>
+
+            <input type="text" name="medicine_name" placeholder="Medicine Name" required>
+
+            <input type="text" name="dosage" placeholder="Dosage (e.g. 1 tablet)" required>
+
+            <label>Medicine Time</label>
+            <input type="time" name="time" required>
+
+            <label>Start Date</label>
+            <input type="date" name="start_date" required>
+
+            <button type="submit" class="btn">
+                Add Reminder
+            </button>
+
+        </form>
+
+        <h2>Saved Medicine Reminders</h2>
+
+        {% for reminder in reminders %}
+
+        <div class="feature-card">
+            <h3>{{ reminder.medicine_name }}</h3>
+            <p>Patient: {{ reminder.patient_name }}</p>
+            <p>Dosage: {{ reminder.dosage }}</p>
+            <p>Time: {{ reminder.time }}</p>
+            <p>Start Date: {{ reminder.start_date }}</p>
+        </div>
+
+        {% else %}
+
+        <p>No medicine reminders added yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+</body>
+
+</html>

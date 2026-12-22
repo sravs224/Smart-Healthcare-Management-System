@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Medical Record</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        h1 {
+            color: #087f8c;
+            text-align: center;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Edit Medical Record</h1>
+
+        <form method="POST">
+
+            <input type="text" name="patient_name" value="{{ record.patient_name }}" placeholder="Patient Name"
+                required>
+
+            <input type="text" name="diagnosis" value="{{ record.diagnosis }}" placeholder="Diagnosis" required>
+
+            <input type="text" name="doctor_name" value="{{ record.doctor_name }}" placeholder="Doctor Name" required>
+
+            <input type="date" name="record_date" value="{{ record.record_date }}" required>
+
+            <textarea name="notes" rows="4" placeholder="Medical Notes">{{ record.notes }}</textarea>
+
+            <button type="submit">Update Medical Record</button>
+
+        </form>
+
+        <a href="/records">Back to Medical Records</a>
+
+    </div>
+
+</body>
+
+</html>
